@@ -13,8 +13,6 @@ class DB:
         return self.db[where]
 
 if __name__ == '__main__':
-    db: DB = DB("./ganz.toll.db")
-    db.input("a", "b")
-    db.input("b", 42)
-    print(db.read("a"))
-    print(db.read("b"))
+    # GANZ DOLLE DIRTY
+    db: DB = DB("./dumm.db")
+    db.input("data", "Lorem Impsum Dolor Sit Amet")
