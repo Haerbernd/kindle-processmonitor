@@ -1,0 +1,10 @@
+{
+  "name": "collector-schedule",
+  "version": "1.0.0",
+  "description": "Scraper für den HS-Harz Raumplan via Puppeteer → SQLite",
+  "main": "src/main.js",
+  "dependencies": {
+    "puppeteer-core": "^22.0.0",
+    "better-sqlite3": "^11.0.0"
+  }
+}

@@ -9,7 +9,8 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).parent.parent
 
-INDUSTRIAL_DB = os.environ.get("INDUSTRIAL_DB_PATH", "/data/industrial.db")
+INDUSTRIAL_DB = os.environ.get("INDUSTRIAL_DB_PATH", "/data/industrial/industrial.db")
+SCHEDULE_DB   = os.environ.get("SCHEDULE_DB_PATH",   "/data/schedule/schedule.db")
 
 app: FastAPI = FastAPI(
     title="Anzeigeknecht",
@@ -75,6 +76,37 @@ async def _metric_count() -> int:
         return 0
 
 
+async def _schedule_latest() -> list[dict]:
+    """Gibt alle Einträge des letzten Scrape-Batches zurück."""
+    try:
+        async with aiosqlite.connect(SCHEDULE_DB) as db:
+            db.row_factory = aiosqlite.Row
+            async with db.execute("""
+                SELECT title, type, time, prof
+                FROM schedule
+                WHERE scraped_at = (SELECT MAX(scraped_at) FROM schedule)
+                ORDER BY time
+            """) as cur:
+                return [dict(r) for r in await cur.fetchall()]
+    except Exception:
+        return []
+
+
+async def _schedule_scraped_at() -> str:
+    """Zeitpunkt des letzten Scrapes als lesbaren String."""
+    try:
+        async with aiosqlite.connect(SCHEDULE_DB) as db:
+            async with db.execute(
+                "SELECT MAX(scraped_at) FROM schedule"
+            ) as cur:
+                row = await cur.fetchone()
+                if row and row[0]:
+                    return datetime.fromtimestamp(row[0], tz=timezone.utc).strftime("%d.%m.%Y %H:%M UTC")
+    except Exception:
+        pass
+    return "–"
+
+
 # ---------------------------------------------------------------------------
 # Routen
 # ---------------------------------------------------------------------------
@@ -102,6 +134,20 @@ async def api_current():
 @app.get("/api/industrial/latest")
 async def api_latest(limit: int = 30):
     return await _history(limit)
+
+
+@app.get("/schedule", response_class=HTMLResponse)
+async def schedule_view(request: Request):
+    return templates.TemplateResponse(request, "schedule.html", {
+        "events": await _schedule_latest(),
+        "scraped_at": await _schedule_scraped_at(),
+    })
+
+
+@app.get("/api/schedule/latest")
+@app.get("/api/schedule")
+async def api_schedule_latest():
+    return await _schedule_latest()
 
 
 @app.get("/api/health")

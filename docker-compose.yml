@@ -31,19 +31,35 @@ services:
       - .env
     restart: unless-stopped
 
-  # API: liest aus industrial.db, serviert Web-UI auf Port 8000
+  # Schedule Collector: scrapt HS-Harz Raumplan via Puppeteer → SQLite
+  collector_schedule:
+    build:
+      context: ./collector_schedule
+    volumes:
+      - schedule_data:/data
+    environment:
+      - DB_PATH=/data/schedule.db
+      - SCRAPE_INTERVAL_S=300
+      - KEEP_BATCHES=20
+    restart: unless-stopped
+
+  # API: liest aus industrial.db + schedule.db, serviert Web-UI auf Port 8000
   api:
     build:
       context: ./api
     depends_on:
       - collector_industrial
+      - collector_schedule
     ports:
-      - "8000:8000"
+      - "8080:8000"
     volumes:
-      - industrial_data:/data:ro
+      - industrial_data:/data/industrial:ro
+      - schedule_data:/data/schedule:ro
     environment:
-      - INDUSTRIAL_DB_PATH=/data/industrial.db
+      - INDUSTRIAL_DB_PATH=/data/industrial/industrial.db
+      - SCHEDULE_DB_PATH=/data/schedule/schedule.db
     restart: unless-stopped
 
 volumes:
   industrial_data:
+  schedule_data:

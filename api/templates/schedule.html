@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Raumplan — Prozessmonitor{% endblock %}
+
+{% block head %}
+<meta http-equiv="refresh" content="300">
+{% endblock %}
+
+{% block content %}
+<h1>Raumplan HS Harz</h1>
+<p class="hint">Letzter Scrape: {{ scraped_at }} &nbsp;|&nbsp; Aktualisiert alle 5 min</p>
+
+<table>
+  <thead>
+    <tr><th>Zeit</th><th>Veranstaltung</th><th>Typ</th><th>Dozent</th></tr>
+  </thead>
+  <tbody>
+    {% for e in events %}
+    <tr>
+      <td class="ts">{{ e.time }}</td>
+      <td>{{ e.title }}</td>
+      <td><span class="badge">{{ e.type }}</span></td>
+      <td>{{ e.prof }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">Noch keine Daten — Collector läuft?</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
