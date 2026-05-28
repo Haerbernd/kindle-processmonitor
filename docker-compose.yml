@@ -1,0 +1,49 @@
+version: "3.9"
+
+services:
+
+  # MQTT-Broker
+  mosquitto:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  # OPC-UA Testserver (simuliert Anlage mit Sinuskurve + Zufallswerten)
+  opcua_testserver:
+    build:
+      context: ./collector_industrial
+    command: python testserver_opcua.py
+    ports:
+      - "48400:48400"
+    restart: unless-stopped
+
+  # Industrial Collector: liest OPC-UA + MQTT, schreibt in SQLite
+  collector_industrial:
+    build:
+      context: ./collector_industrial
+    depends_on:
+      - mosquitto
+      - opcua_testserver
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - industrial_data:/data
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  # API: liest aus industrial.db, serviert Web-UI auf Port 8000
+  api:
+    build:
+      context: ./api
+    depends_on:
+      - collector_industrial
+    ports:
+      - "8000:8000"
+    volumes:
+      - industrial_data:/data:ro
+    environment:
+      - INDUSTRIAL_DB_PATH=/data/industrial.db
+    restart: unless-stopped
+
+volumes:
+  industrial_data:

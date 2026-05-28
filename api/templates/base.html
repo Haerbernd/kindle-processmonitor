@@ -1,13 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}My Site{% endblock %}</title> 
+  <title>{% block title %}Prozessmonitor{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  {% block head %}{% endblock %}
 </head>
 <body>
-        <main class="main-content">
-                {% block content %}{% endblock %}
-        </main>
+  <header>
+    <span class="site-title">Prozessmonitor</span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/industrial">Industrial</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
 </body>
 </html>

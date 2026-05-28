@@ -1,16 +1,13 @@
 {% extends "base.html" %}
-{% block title %}{{ title }}{% endblock %}
- 
+{% block title %}Prozessmonitor{% endblock %}
+
 {% block content %}
-<h1>{{ title }}</h1>
-<p>Count: {{ count }}</p>
-
-{% if is_active %}
-<p>Status: Active</p>
-{% else %}
-<p>Status: Inactive</p>
-{% endif %}
-
-<p>{{ data }}</p>
+<h1>Übersicht</h1>
+<div class="card-grid">
+  <a class="card" href="/industrial">
+    <h2>Industrial</h2>
+    <p>OPC-UA &amp; MQTT — {{ metric_count }} Metriken aktiv</p>
+  </a>
+</div>
 {% endblock %}
 

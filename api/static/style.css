@@ -1,0 +1,43 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: system-ui, sans-serif; background: #f4f6f9; color: #1a1a2e; }
+
+header {
+  display: flex; align-items: center; gap: 2rem;
+  padding: 0.75rem 2rem; background: #1a1a2e; color: #fff;
+}
+.site-title { font-weight: 700; }
+nav a { color: #a0c4ff; text-decoration: none; margin-right: 1rem; }
+nav a:hover { color: #fff; }
+
+main { padding: 2rem; max-width: 980px; }
+h1 { margin-bottom: 1rem; font-size: 1.6rem; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.05rem; color: #555; }
+
+.hint { font-size: 0.8rem; color: #888; margin-bottom: 0.5rem; }
+
+table {
+  width: 100%; border-collapse: collapse;
+  background: #fff; border-radius: 8px; overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08); margin-bottom: 1.5rem;
+}
+th, td { padding: 0.6rem 0.9rem; text-align: left; font-size: 0.9rem; }
+th { background: #1a1a2e; color: #a0c4ff; font-weight: 600; }
+tr:nth-child(even) td { background: #f9fafb; }
+td.ts { color: #999; font-size: 0.8rem; }
+td.mean { font-weight: 700; color: #1967d2; }
+
+.badge {
+  background: #e8f0fe; color: #1967d2;
+  border-radius: 4px; padding: 1px 6px; font-size: 0.78rem; font-weight: 600;
+}
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px,1fr)); gap: 1rem; margin-top: 1rem; }
+.card {
+  background: #fff; border-radius: 10px; padding: 1.5rem;
+  text-decoration: none; color: inherit;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08); transition: box-shadow .15s;
+}
+.card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+.card h2 { margin: 0 0 0.4rem; color: #1967d2; }
+.card p  { font-size: 0.85rem; color: #666; }

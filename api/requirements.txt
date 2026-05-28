@@ -1,4 +1,5 @@
 fastapi
-uvicorn
-sfdb
+uvicorn[standard]
 jinja2
+sfdb
+aiosqlite

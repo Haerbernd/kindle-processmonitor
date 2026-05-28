@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Industrial — Prozessmonitor{% endblock %}
+
+{% block head %}
+<meta http-equiv="refresh" content="10">
+{% endblock %}
+
+{% block content %}
+<h1>Industrial</h1>
+<p class="hint">Aktualisiert automatisch alle 10 s &nbsp;|&nbsp; Aggregationsfenster: 60 s</p>
+
+<h2>Aktueller Stand</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Metrik</th><th>Quelle</th><th>Min</th><th>Mean</th><th>Max</th><th>Letzte Messung (UTC)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in current %}
+    <tr>
+      <td>{{ r.metric }}</td>
+      <td><span class="badge">{{ r.source }}</span></td>
+      <td>{{ r.min }}</td>
+      <td class="mean">{{ r.mean }}</td>
+      <td>{{ r.max }}</td>
+      <td class="ts">{{ r.time }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">Noch keine Daten — Collector läuft?</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Verlauf (letzte 30 Einträge)</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Zeit (UTC)</th><th>Quelle</th><th>Metrik</th><th>Min</th><th>Mean</th><th>Max</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in history %}
+    <tr>
+      <td class="ts">{{ r.time }}</td>
+      <td><span class="badge">{{ r.source }}</span></td>
+      <td>{{ r.metric }}</td>
+      <td>{{ r.min }}</td>
+      <td>{{ r.mean }}</td>
+      <td>{{ r.max }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

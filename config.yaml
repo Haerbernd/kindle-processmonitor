@@ -1,0 +1,20 @@
+collectors:
+  industrial:
+    opcua:
+      endpoint: "opc.tcp://opcua_testserver:48400/testserver/"
+      subscription_interval_ms: 500
+      nodes:
+        - node_id: "ns=2;i=2"
+          metric: "gesamtleistung"
+        - node_id: "ns=2;i=3"
+          metric: "waage1"
+        - node_id: "ns=2;i=4"
+          metric: "waage2"
+    mqtt:
+      host: "mosquitto"
+      port: 1883
+      topics:
+        - topic: "industrial/temperatur"
+          metric: "temperatur"
+        - topic: "industrial/druck"
+          metric: "druck"

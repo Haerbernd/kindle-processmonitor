@@ -10,7 +10,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src/ ./src/
 COPY static/ ./static/
 COPY templates/ ./templates/
-COPY dumm.db ./dumm.db
 
 EXPOSE 8000
 

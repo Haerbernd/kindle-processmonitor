@@ -1,0 +1,5 @@
+asyncua==1.1.5
+aiomqtt==2.3.0
+aiosqlite==0.20.0
+pyyaml==6.0.2
+python-dotenv==1.0.1
